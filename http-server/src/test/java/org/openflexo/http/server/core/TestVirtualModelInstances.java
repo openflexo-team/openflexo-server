@@ -130,9 +130,7 @@ public class TestVirtualModelInstances extends AbstractRestTest {
         WebClient client    = WebClient.create(vertx);
         MultiMap form       = MultiMap.caseInsensitiveMultiMap();
         String name         = "instance" + UUID.randomUUID().hashCode();
-        String title        = "title" + UUID.randomUUID().hashCode();
 
-        form.set("title", title);
         form.set("name", name);
 
         client.post(9090, "localhost", "/prj/" + flexoProject.getString("id") + "/vm/" + vm.getString("id") + "/instances/")
@@ -142,7 +140,6 @@ public class TestVirtualModelInstances extends AbstractRestTest {
                     instance = res.bodyAsJsonObject();
 
                     Assertions.assertEquals(instance.getString("name"), name);
-                    Assertions.assertEquals(instance.getString("title"), title);
                     Assertions.assertEquals(instance.getString("virtual_model_id"), vm.getString("id"));
                     Assertions.assertEquals(res.statusCode(), 200);
 
@@ -166,7 +163,6 @@ public class TestVirtualModelInstances extends AbstractRestTest {
             .onSuccess(res -> {
                 context.verify(() -> {
                     Assertions.assertEquals(res.toJsonObject().getString("name"), instance.getString("name"));
-                    Assertions.assertEquals(res.toJsonObject().getString("title"), instance.getString("title"));
                     Assertions.assertEquals(res.toJsonObject().getString("virtual_model_id"), instance.getString("virtual_model_id"));
                     Assertions.assertEquals(res.toJsonObject().getString("id"), id);
 

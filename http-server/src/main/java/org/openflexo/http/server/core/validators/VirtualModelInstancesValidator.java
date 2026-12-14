@@ -22,7 +22,6 @@ public class VirtualModelInstancesValidator extends GenericValidator{
     private boolean isValid;
     private JsonArray errors;
     private String name;
-    private String title;
 
     /**
      * Instantiates a new Virtual model instance validator.
@@ -70,7 +69,6 @@ public class VirtualModelInstancesValidator extends GenericValidator{
      */
     public JsonArray validate(){
         String rName    = request.getFormAttribute("name");
-        String rTitle   = request.getFormAttribute("title");
         errors          = new JsonArray();
 
         JsonObject errorLine;
@@ -80,14 +78,6 @@ public class VirtualModelInstancesValidator extends GenericValidator{
         } catch (BadValidationException e){
             errorLine = new JsonObject();
             errorLine.put("name", e.getMessage());
-            errors.add(errorLine);
-        }
-
-        try{
-            title = validateName(rTitle);
-        } catch (BadValidationException e){
-            errorLine = new JsonObject();
-            errorLine.put("title", e.getMessage());
             errors.add(errorLine);
         }
 
@@ -113,15 +103,6 @@ public class VirtualModelInstancesValidator extends GenericValidator{
      */
     public String getName() {
         return name;
-    }
-
-    /**
-     * This method returns the title of the virtual model instance
-     * 
-     * @return The title of the book.
-     */
-    public String getTitle() {
-        return title;
     }
 
 }

@@ -117,7 +117,6 @@ public class TestFMLErrorResponses extends AbstractRestTest {
 	@Timeout(1000)
 	public void createInstance(Vertx vertx, VertxTestContext context) {
 		MultiMap form = MultiMap.caseInsensitiveMultiMap();
-		form.set("title", "title" + UUID.randomUUID().hashCode());
 		form.set("name", "failing" + Math.abs(UUID.randomUUID().hashCode()));
 		WebClient.create(vertx).post(9090, "localhost", "/prj/" + flexoProject.getString("id") + "/vm/" + vm.getString("id") + "/instances/")
 				.sendForm(form).onSuccess(res -> context.verify(() -> {

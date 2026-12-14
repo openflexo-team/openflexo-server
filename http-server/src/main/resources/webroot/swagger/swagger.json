@@ -2050,9 +2050,6 @@
           }, {
             "name" : "name",
             "required" : true
-          }, {
-            "name" : "title",
-            "required" : true
           }
         ],
         "responses" : {
@@ -2744,7 +2741,7 @@
     },
     "VirtualModelInstance" : {
       "type" : "object",
-      "required" : ["name", "title"],
+      "required" : ["name"],
       "properties" : {
         "name" : {
           "type" : "string"
@@ -2756,9 +2753,6 @@
           "type" : "string"
         },
         "resource_type" : {
-          "type" : "string"
-        },
-        "title" : {
           "type" : "string"
         },
         "virtual_model_id" : {

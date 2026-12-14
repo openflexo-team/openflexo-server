@@ -108,7 +108,6 @@ public class VirtualModelInstancesController extends GenericController{
                     CreateBasicVirtualModelInstance vmi = CreateBasicVirtualModelInstance.actionType.makeNewAction(project.getVirtualModelInstanceRepository().getRootFolder(), null, editor);
 
                     vmi.setNewVirtualModelInstanceName(validator.getName());
-                    vmi.setNewVirtualModelInstanceTitle(validator.getTitle());
                     vmi.setVirtualModel(model);
 
                     if (model.hasCreationScheme()){

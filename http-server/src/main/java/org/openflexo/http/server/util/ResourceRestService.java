@@ -191,7 +191,6 @@ public abstract class ResourceRestService<D, R> {
 							.makeNewAction(editor.getProject().getVirtualModelInstanceRepository().getRootFolder(), null, editor);
 					action.setCreationScheme(selectedCreationScheme);
 					action.setNewVirtualModelInstanceName(instanceName);
-					action.setNewVirtualModelInstanceTitle(instanceDescription);
 					action.setVirtualModel(vm);
 
 					// Fill parameters
@@ -395,7 +394,7 @@ public abstract class ResourceRestService<D, R> {
 
 			JsonObject result = new JsonObject();
 			result.put("id", rtvmi.getFlexoID());
-			result.put("name", rtvmi.getTitle());
+			result.put("name", rtvmi.getName());
 			result.put("type", rtvmi.getVirtualModel().getName());
 
 			// Print basic actors

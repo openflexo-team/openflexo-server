@@ -216,7 +216,6 @@ public class JsonSerializer {
 		result.put("uri", instance.getURI());
 		result.put("id", IdUtils.encodeuri(instance.getURI()));
 		result.put("resource_type", "VirtualModelInstance");
-		result.put("title", instance.getTitle());
 		result.put("virtual_model_id", IdUtils.encodeuri(instance.getVirtualModel().getURI()));
 
 		return result;
